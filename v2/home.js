@@ -1,7 +1,7 @@
 {
 const D=S.data,sum=(a,f)=>a.reduce((n,x)=>n+f(x),0),$=q=>document.querySelector(q),h=S.esc;
 const PG={s:'student',t:'teacher',p:'parent',a:'admin'},R=[['s','學生','待交'],['t','老師','待批改'],['p','家長','待簽名'],['a','管理者','落後學生']];
-const N={s:sum(D.students,s=>S.todo(s.id).length),t:S.pending().length,p:sum(D.students,s=>S.unsigned(s.id).length),a:S.behind().length};
+const N={s:sum(D.students,s=>S.todo(s.id).length),t:S.pending().length,p:sum(D.students,s=>S.unsigned(s.id).length+S.reps(s.id).filter(x=>!x.signed).length),a:S.behind().length};
 const IC={s:'<path d="M4 9l12-5 12 5-12 5zM9 12v7c4 4 10 4 14 0v-7M28 9v9"/>',t:'<path d="M5 27l3-9L22 4l6 6-14 14zM19 7l6 6"/>',p:'<circle cx="11" cy="9" r="5"/><circle cx="23" cy="14" r="3.5"/><path d="M2 28c0-9 18-9 18 0M20 23c4-3 9-1 9 5"/>',a:'<path d="M4 28V15h6v13M13 28V5h6v23M22 28V11h6v17M2 28h28"/>'},ic=k=>`<svg class="ic" viewBox="0 0 32 32" aria-hidden="true">${IC[k]}</svg>`;
 // 像素人物：每個字母是一種顏色
 const PAL={K:'#14121f',S:'#ffcf9e',H:'#5a3418',Y:'#ffd21f',B:'#1f6fd1',R:'#e5243b',W:'#fff',N:'#34405e',G:'#9aa3b5',P:'#a23bb0',O:'#ff8a1f'};
@@ -36,10 +36,10 @@ const NB={
  big:'rounded-none text-black bg-white border-4 border-solid border-black transition hover:bg-black hover:text-white'};
 const DB={chalk:'!bg-emerald-950 !text-emerald-50 !shadow-[0_0_0_10px_#a8713b]',street:'!bg-sky-100',big:'!rounded-none !shadow-[0_0_0_8px_#000]'};
 const CL={street:'street',chalk:'chalk',lift:'lift',pixel:'pixel',big:'big5'},KEY='cram4.home.v1';
-let cur='street',tm;try{cur=localStorage.getItem(KEY)||cur}catch(e){}if(!H[cur])cur='street';
+let cur='chalk',tm;try{cur=localStorage.getItem(KEY)||cur}catch(e){}if(!H[cur])cur='chalk';
 const d=$('#d'),ask=k=>'你是哪位'+R.find(r=>r[0]===k)[1]+'？',go=k=>location.href=PG[k]+'.html';
 // 名字太多就分頁，不往下捲
-function names(k,el,per,pg=0){const L={s:D.students,t:D.teachers,p:D.parents}[k],c={s:x=>S.todo(x.id).length,t:x=>S.pending(x.id).length,p:x=>sum(S.kids(x.id),s=>S.unsigned(s.id).length)}[k];
+function names(k,el,per,pg=0){const L={s:D.students,t:D.teachers,p:D.parents}[k],c={s:x=>S.todo(x.id).length,t:x=>S.pending(x.id).length,p:x=>sum(S.kids(x.id),s=>S.unsigned(s.id).length+S.reps(s.id).filter(x=>!x.signed).length)}[k];
  per=Math.max(2,per);const more=L.length>per,q=more?per-1:per,m=Math.ceil(L.length/q);pg%=m;
  el.innerHTML=L.slice(pg*q,pg*q+q).map(x=>`<button class="${NB[cur]}" data-id="${h(x.id)}">${h(x.name)}${c(x)?`<small>${c(x)}</small>`:''}</button>`).join('')+(more?`<button class="${NB[cur]}" data-more>${pg+1}/${m} 更多 ›</button>`:'');
  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{if('more' in b.dataset)return names(k,el,per,pg+1);const u=S.ui();u.who={...u.who,[k]:b.dataset.id};S.ui(u);go(k)})}
@@ -54,7 +54,7 @@ function pick(k){
  $('#dt').textContent=ask(k);names(k,d.querySelector('.ns'),cur==='big'?8:12);d.className=DB[cur]||'';d.showModal()}
 function draw(){clearTimeout(tm);document.body.dataset.h=cur;const st=$('#stage');st.className=CL[cur];st.innerHTML=H[cur][2]();
  st.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>pick(b.dataset.k));
- $('#sw').innerHTML='<b>換風格</b>'+Object.entries(H).map(([k,v])=>`<button data-h="${k}" class="${SB[k]+ON}" aria-pressed="${k===cur}"><svg viewBox="0 0 32 32" aria-hidden="true">${v[1]}</svg>${v[0]}</button>`).join('')+'<small>範例資料</small>';
+ $('#sw').innerHTML='<b>換風格</b>'+['chalk','street','lift','pixel','big'].map(k=>[k,H[k]]).map(([k,v])=>`<button data-h="${k}" class="${SB[k]+ON}" aria-pressed="${k===cur}"><svg viewBox="0 0 32 32" aria-hidden="true">${v[1]}</svg>${v[0]}</button>`).join('')+'<small>範例資料</small>';
  $('#sw').querySelectorAll('button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.h})}
 function route(){const x=location.hash.slice(1);if(H[x]){cur=x;try{localStorage.setItem(KEY,cur)}catch(e){}}if(d.open)d.close();draw()}
 addEventListener('hashchange',route);route();
