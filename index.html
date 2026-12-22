@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>補習班課程進度</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800&family=Noto+Sans+TC:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#14121f;--s:#1546d6;--t:#d4152b;--p:#ffc400;--a:#14121f}
+*{box-sizing:border-box;min-width:0}html,body{height:100%;overflow:hidden;margin:0}
+body{background:#6cc5ff;color:var(--ink);font:500 16px/1.5 Inter,"Noto Sans TC",sans-serif;height:100dvh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
+header{padding:clamp(12px,3.2vh,32px) clamp(16px,4vw,56px) 0;display:flex;justify-content:space-between;align-items:start;gap:16px}
+h1{margin:0;font-weight:900;font-size:clamp(28px,min(5.4vw,8.6vh),76px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+.all{flex:none;background:var(--ink);color:#fff;padding:10px 16px;font-weight:700;min-height:44px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#st{flex:1;min-height:0;position:relative;display:flex;align-items:stretch;justify-content:center;gap:clamp(8px,2.4vw,36px);padding:clamp(34px,7vh,64px) clamp(12px,5vw,80px) clamp(44px,9vh,84px)}
+#bg{position:absolute;inset:0;width:100%;height:100%}
+.sg{position:relative;flex:1;max-width:250px;border:0;padding:clamp(8px,1.6vh,18px) 4px;color:#fff;border-radius:5px;box-shadow:0 0 0 4px #fff,0 0 0 7px var(--ink),14px 16px 0 7px #14121f38;display:flex;flex-direction:column;align-items:center;justify-content:space-between;transition:transform .2s;transform-origin:50% 0}
+.sg:hover{transform:rotate(-1.6deg) scale(1.03)}.sg::before{content:"";position:absolute;top:-24px;left:22%;right:22%;height:20px;border:solid var(--ink);border-width:0 5px}
+.sg svg{width:clamp(28px,6.5vh,60px);height:clamp(28px,6.5vh,60px)}
+.sg b{font-weight:900;writing-mode:vertical-rl;letter-spacing:.06em;font-size:clamp(28px,min(8vw,9.5vh),92px);line-height:1}
+.sg i{font-style:normal;text-align:center;font-weight:700;font-size:clamp(12px,1.9vh,16px);line-height:1.3}.sg i strong{display:block;font:800 clamp(24px,6vh,54px)/1 Inter}
+.sp{color:var(--ink)}
+#hw{position:absolute;z-index:3;top:clamp(2px,1vh,10px);left:10%;width:clamp(26px,5vh,42px);animation:go 9s ease-in-out infinite}
+@keyframes go{0%,8%{left:14%}30%,40%{left:37%}62%,72%{left:60%}92%,100%{left:83%}}
+footer{position:absolute;bottom:0;left:0;right:0;padding:8px 16px;color:#fff;font-size:13px;text-align:center;z-index:2}
+dialog{border:0;border-radius:6px;padding:20px;width:min(560px,92vw);box-shadow:0 0 0 4px #fff,0 0 0 8px var(--ink);color:var(--ink)}dialog::backdrop{background:#14121fb8}
+dialog h2{margin:0 0 14px;font-size:26px;font-weight:900}#ns{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+#ns button{min-height:48px;border:2px solid var(--ink);background:#fff;border-radius:4px;font-weight:700;padding:4px 8px}#ns button:hover{background:var(--c);color:var(--cc)}#ns small{font:800 13px Inter;margin-left:6px;color:#b30f22;background:#ffe3e6;border-radius:9px;padding:1px 7px}
+.x{float:right;width:44px;height:44px;border:0;background:var(--ink);color:#fff;border-radius:4px;font-size:18px}
+@media(max-height:500px) and (orientation:landscape){.sg b{writing-mode:horizontal-tb;font-size:32px}h1 br{display:none}h1{font-size:26px}#st{padding-bottom:36px}.sg{justify-content:space-evenly}}
+</style></head><body>
+<header><h1>交了、改了、<br>學到哪，一看就懂</h1><a class="all" href="track.html#a1">全班進度 →</a></header>
+<div id="st">
+<svg id="bg" preserveAspectRatio="none" viewBox="0 0 1200 600" aria-hidden="true"><path fill="#fff" d="M60 70h260v530H60zM340 20h250v580H340zM610 50h260v550H610zM890 90h250v510H890z"/><path fill="#cdeaff" d="M85 100h210v60H85zM85 200h210v60H85zM85 300h210v60H85zM85 400h210v60H85zM365 50h200v70H365zM365 170h200v70H365zM365 290h200v70H365zM365 410h200v60H365zM635 80h210v60H635zM635 190h210v60H635zM635 300h210v60H635zM635 410h210v60H635zM915 120h200v60H915zM915 230h200v60H915zM915 340h200v60H915zM915 440h200v50H915z"/><path fill="#14121f" d="M0 535h1200v65H0z"/><path stroke="#ffc400" stroke-width="5" stroke-dasharray="46 30" d="M0 545h1200"/><path stroke="#14121f" stroke-width="3" d="M0 14h1200"/></svg>
+<svg id="hw" viewBox="0 0 40 48" aria-hidden="true"><path d="M3 3h26l8 8v34H3z" fill="#fff" stroke="#14121f" stroke-width="3"/><path d="M10 18h20M10 26h20M10 34h9" stroke="#14121f" stroke-width="3"/><circle cx="27" cy="35" r="7" fill="none" stroke="#d4152b" stroke-width="3.5"/></svg>
+</div><footer>範例資料，可以隨意試用</footer>
+<dialog id="d"><button class="x" aria-label="關閉">✕</button><h2 id="dt"></h2><div id="ns"></div></dialog>
+<script src="store.js"></script><script>{
+const ic={s:'<path d="M4 9l12-5 12 5-12 5zM9 12v7c4 4 10 4 14 0v-7M28 9v9"/>',t:'<path d="M5 27l3-9L22 4l6 6-14 14zM19 7l6 6"/>',p:'<circle cx="11" cy="9" r="5"/><circle cx="23" cy="14" r="3.5"/><path d="M2 28c0-9 18-9 18 0M20 23c4-3 9-1 9 5"/>',a:'<path d="M4 28V15h6v13M13 28V5h6v23M22 28V11h6v17M2 28h28"/>'};
+const R=[['s','學生','待交'],['t','老師','待批改'],['p','家長','待簽名'],['a','管理者','落後學生']],D=S.data,sum=(a,f)=>a.reduce((n,x)=>n+f(x),0);
+const n={s:()=>sum(D.students,s=>S.todo(s.id).length),t:()=>S.pending().length,p:()=>sum(D.students,s=>S.unsigned(s.id).length),a:()=>S.behind().length};
+document.getElementById('st').insertAdjacentHTML('beforeend',R.map(([k,l,w])=>`<button class="sg sg-${k} s${k}" style="background:var(--${k})" data-k="${k}"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg><b>${l}</b><i><strong>${n[k]()}</strong>${w}</i></button>`).join(''));
+const d=document.getElementById('d');
+document.querySelectorAll('.sg').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='a')return location.href='track.html#a1';
+ const L={s:D.students,t:D.teachers,p:D.parents}[k],c={s:x=>S.todo(x.id).length,t:x=>S.pending(x.id).length,p:x=>sum(S.kids(x.id),s=>S.unsigned(s.id).length)}[k];
+ if(!L.length)return location.href='track.html#a4';
+ d.style.setProperty('--c',`var(--${k})`);d.style.setProperty('--cc',k==='p'?'#14121f':'#fff');
+ document.getElementById('dt').textContent='你是哪位'+R.find(r=>r[0]===k)[1]+'？';
+ document.getElementById('ns').innerHTML=L.slice(0,18).map(x=>`<button data-id="${S.esc(x.id)}">${S.esc(x.name)}${c(x)?`<small>${c(x)}</small>`:''}</button>`).join('');
+ document.querySelectorAll('#ns button').forEach(q=>q.onclick=()=>{const u=S.ui();u.who={...u.who,[k]:q.dataset.id};S.ui(u);location.href='track.html#'+k+'1'});d.showModal()});
+document.querySelector('.x').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()};
+addEventListener('storage',e=>{if(e.key===S.key)location.reload()});
+}</script></body></html>
