@@ -22,3 +22,6 @@
 @media(orientation:portrait){.sta:nth-child(1):nth-last-child(5),.sta:nth-child(1):nth-last-child(5)~.sta{padding:0 2px}}
 #pr{display:none}
 @media print{@page{size:A4 portrait;margin:0}html,body{height:auto!important;overflow:visible!important;background:#fff!important;display:block!important}body>*:not(#pr){display:none!important}#pr{display:block}#pr .sh{width:210mm;height:296.5mm;break-after:page;break-inside:avoid}#pr .sh:last-child{break-after:auto}}
+/* 較窄的電腦視窗：分頁磚改成上下兩行 */
+.sta b{white-space:nowrap}
+@media(orientation:landscape) and (max-width:1300px) and (min-height:501px){.sta{flex-wrap:wrap;justify-content:center;align-content:center;gap:0 6px!important;padding:0 6px!important}.sta svg,.sta small{display:none!important}.sta>span{flex:none}.sta b{font-size:17px}.sta i{width:100%;text-align:center}.sta strong{font-size:26px}#goal{width:28%}.main.rp{grid-template-columns:1fr 270px}.split:has(.rp){grid-template-columns:200px 1fr}}
